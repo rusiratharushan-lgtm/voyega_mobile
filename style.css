@@ -1,0 +1,770 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url(back3.png);
+    background-position: center;
+    background-size: cover;
+    padding: 10px 5%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Navigation Styles */
+nav {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    width: 120px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    padding: 8px 15px;
+    color: #333;
+    font-size: 14px;
+    border-radius: 30px;
+    border: 2px solid #e6b205;
+    transition: all 0.4s ease;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background: linear-gradient(45deg, #076be6, #e6b205);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.nav-button {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Button Styles - All buttons now use the same gradient */
+.login-btn,
+.join-btn {
+    padding: 8px 20px;
+    display: inline-block;
+    text-decoration: none;
+    background-image: linear-gradient(45deg, #076be6c9, #e6b205fe);
+    color: #333;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 30px;
+    border: 2px solid #ae8b23;
+    transition: all 0.5s ease;
+}
+
+.login-btn:hover,
+.join-btn:hover {
+    border-top-right-radius: 30px;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Content Styles */
+.content {
+    margin-top: 20px;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.content h1 {
+    font-size: clamp(40px, 8vw, 70px);
+    color: #222;
+    line-height: 1.2;
+}
+
+.content p {
+    margin: 10px 0 30px;
+    color: #333;
+    animation-delay: 0.5s;
+    font-size: clamp(14px, 4vw, 18px);
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    max-width: 300px;
+    height: 45px;
+    background: linear-gradient(45deg, #076be6, #e6b205);
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    line-height: 45px;
+    padding: 0 20px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-top-right-radius: 30px;
+}
+
+/* Feature Image */
+.feature-img {
+    width: min(530px, 90%);
+    position: absolute;
+    bottom: 0;
+    right: 5%;
+    z-index: 1;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Animation */
+.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: moveup 0.5s linear forwards;
+}
+
+@keyframes moveup {
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Login/Register Wrapper */
+.wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(400px, 95%);
+    min-height: 440px;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    z-index: 10;
+}
+
+.form-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: clamp(20px, 5vw, 40px);
+    transition: transform 0.5s ease;
+}
+
+.form-box.login {
+    transform: translateX(0);
+}
+
+.form-box.register {
+    transform: translateX(400px);
+}
+
+.wrapper.active .form-box.login {
+    transform: translateX(-400px);
+}
+
+.wrapper.active .form-box.register {
+    transform: translateX(0);
+}
+
+.form-box h2 {
+    font-size: clamp(20px, 6vw, 24px);
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 30px;
+    margin: 20px 0;
+    background: rgba(255, 255, 255, 0.4);
+    transition: 0.5s ease;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: #162938;
+    padding: 0 45px 0 15px;
+}
+
+.input-box input:focus {
+    border-color: #076be6;
+    box-shadow: 0 0 8px rgba(7, 107, 230, 0.4);
+}
+
+.input-box .icon {
+    position: absolute;
+    right: 20px;
+    color: #333;
+    font-size: 1.2em;
+    line-height: 57px;
+}
+
+.remember-forgot {
+    display: flex;
+    font-size: 0.9em;
+    color: #333;
+    font-weight: 500;
+    margin: -15px 0 15px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.remember-forgot label input {
+    accent-color: #141414;
+    margin-right: 3px;
+}
+
+.remember-forgot a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.remember-forgot a:hover {
+    color: #d02605de;
+}
+
+.login-register {
+    display: flex;
+    font-size: 0.9em;
+    font-weight: 500;
+    justify-content: center;
+    margin: 25px 0 10px;
+}
+
+.login-register a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+.login-register a:hover {
+    color: #d02605de;
+}
+
+.icon-close {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 45px;
+    height: 45px;
+    color: #000000af;
+    background: linear-gradient(45deg, #076be6c9, #e6b205fe);
+    font-size: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: 20px;
+    border-top-right-radius: 20px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+/* Dashboard Styles */
+.welcome-message {
+    text-align: center;
+    margin-top: min(100px, 15vh);
+    padding: 0 10px;
+}
+
+.welcome-message h1 {
+    font-size: clamp(30px, 8vw, 60px);
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.welcome-message p {
+    font-size: clamp(16px, 5vw, 24px);
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.user-info {
+    background: rgba(255, 255, 255, 0.9);
+    padding: clamp(20px, 5vw, 30px);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 30px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.user-info h3 {
+    font-size: clamp(20px, 6vw, 28px);
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.user-info p {
+    font-size: clamp(14px, 4vw, 18px);
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    padding: 12px clamp(15px, 4vw, 30px);
+    text-decoration: none;
+    background: linear-gradient(45deg, #076be6, #e6b205);
+    color: white;
+    border-radius: 30px;
+    font-size: clamp(14px, 4vw, 16px);
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+    min-width: 200px;
+}
+
+.dashboard-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-top-right-radius: 30px;
+}
+
+.button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Contact Page Styles */
+.contact-info {
+    background: rgba(255, 255, 255, 0.9);
+    padding: clamp(15px, 4vw, 30px);
+    border-radius: 20px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.contact-info h2 {
+    color: #333;
+    margin: 15px 0 8px;
+    font-size: clamp(18px, 5vw, 24px);
+}
+
+.contact-info h3 {
+    color: #666;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: clamp(14px, 4vw, 18px);
+}
+
+.contact-info a {
+    color: #076be6;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #e6b205;
+}
+
+/* Social Links with consistent gradient */
+.social-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #076be6, #e6b205);
+    border: 2px solid #ae8b23;
+    min-width: 120px;
+    justify-content: center;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(7, 107, 230, 0.3);
+    border-top-right-radius: 30px;
+}
+
+.social-link ion-icon {
+    font-size: 20px;
+}
+
+/* Facebook Join Button - now matches other buttons */
+.join-fb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(45deg, #076be6, #e6b205);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 2px solid #ae8b23;
+}
+
+.join-fb-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(7, 107, 230, 0.3);
+    border-top-right-radius: 30px;
+}
+
+.join-fb-btn ion-icon {
+    font-size: 20px;
+}
+
+/* Trending & Collections Grid */
+.trending-grid,
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.trending-card,
+.collection-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.trending-card:hover,
+.collection-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.trending-card img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.trending-card h3,
+.collection-card h3 {
+    color: #333;
+    font-size: clamp(18px, 5vw, 24px);
+    margin-bottom: 10px;
+}
+
+.trending-card p,
+.collection-card p {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.price {
+    font-size: clamp(20px, 5vw, 24px);
+    color: #076be6;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.collection-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.item-count {
+    color: #076be6;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.social-section,
+.facebook-link,
+.facebook-footer {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* Privacy Content */
+.privacy-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: clamp(15px, 4vw, 40px);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    margin-top: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.privacy-content h2 {
+    color: #333;
+    margin: 20px 0 10px;
+    font-size: clamp(18px, 5vw, 24px);
+}
+
+.privacy-content h2:first-child {
+    margin-top: 0;
+}
+
+.privacy-content h3 {
+    color: #444;
+    margin: 15px 0 8px;
+    font-size: clamp(16px, 4.5vw, 20px);
+}
+
+.privacy-content p,
+.privacy-content ul {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.privacy-content ul {
+    margin-left: 20px;
+}
+
+.last-updated {
+    color: #076be6;
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+/* Touch-friendly improvements */
+button,
+a,
+.nav-link,
+.login-btn,
+.join-btn,
+.dashboard-btn,
+.social-link,
+.btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive Design Breakpoints */
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+    .hero {
+        padding: 10px 4%;
+    }
+    
+    .feature-img {
+        width: 400px;
+        right: 2%;
+    }
+    
+    .content h1 {
+        font-size: 50px;
+    }
+}
+
+/* Mobile Landscape & Small Tablets */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    nav ul {
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    nav ul li a {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    
+    .feature-img {
+        display: none;
+    }
+    
+    .content {
+        max-width: 100%;
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .content h1 {
+        font-size: 40px;
+    }
+    
+    .wrapper {
+        width: 95%;
+        min-height: 420px;
+    }
+    
+    .nav-button {
+        justify-content: center;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .hero {
+        padding: 10px 3%;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul li {
+        margin: 5px 0;
+    }
+    
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    .content h1 {
+        font-size: 36px;
+    }
+    
+    .content p {
+        font-size: 14px;
+    }
+    
+    .nav-button {
+        flex-direction: row;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .login-btn,
+    .join-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+        flex: 0 1 auto;
+        min-width: 80px;
+        text-align: center;
+    }
+    
+    .dashboard-btn {
+        width: 100%;
+        min-width: unset;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .trending-grid,
+    .collections-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .social-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .social-link {
+        width: 100%;
+    }
+    
+    .wrapper {
+        min-height: 400px;
+    }
+    
+    .input-box {
+        height: 45px;
+        margin: 15px 0;
+    }
+    
+    .remember-forgot {
+        font-size: 12px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 360px) {
+    .content h1 {
+        font-size: 30px;
+    }
+    
+    .login-btn,
+    .join-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    nav ul li a {
+        padding: 5px 8px;
+        font-size: 11px;
+    }
+}

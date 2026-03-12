@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Contact Us - Voyega.lk</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link.facebook {
+            background: #4267B2;
+        }
+        
+        .social-link.facebook:hover {
+            background: #365899;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(66, 103, 178, 0.3);
+        }
+        
+        .social-link.instagram {
+            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5);
+        }
+        
+        .social-link.instagram:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(225, 48, 108, 0.3);
+        }
+        
+        .social-link.whatsapp {
+            background: #25D366;
+        }
+        
+        .social-link.whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .social-link ion-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <nav>
+            <img src="IMG_5904.PNG" alt="Voyega Logo" class="logo">
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="trending.html" class="nav-link">Trending</a></li>
+                <li><a href="collections.html" class="nav-link">Collections</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+            </ul>
+            <div class="nav-button">
+                <a href="login.html" class="login-btn">Log in</a>
+                <a href="https://www.facebook.com/Voyega" target="_blank" class="join-btn">Join</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <h1 class="anim">Contact<br>Us</h1>
+            <p class="anim">We'd love to hear from you! Get in touch with us.</p>
+            
+            <div class="contact-info anim">
+                <h2>📍 Address:</h2>
+                <h3>
+                    314/R Avissawella Road,<br>
+                    Mulleriyawa New Town,<br>
+                    Colombo,<br>
+                    Sri Lanka
+                </h3>
+                <a href="https://maps.app.goo.gl/Ee6DEU7F4TM8bxf66" target="_blank">
+                    <h3>View on Map →</h3>
+                </a>
+
+                <h2>📞 Phone Number:</h2>
+                <h3>
+                    <a href="https://wa.me/94765651373" target="_blank">+94 76 565 1373 (WhatsApp)</a>
+                </h3>
+
+                <h2>✉️ Email:</h2>
+                <h3>
+                    <a href="mailto:Voyega.lk@gmail.com">Voyega.lk@gmail.com</a>
+                </h3>
+
+                <h2>🕒 Business Hours:</h2>
+                <h3>
+                    Monday - Friday: 9:00 AM - 8:00 PM<br>
+                    Saturday: 10:00 AM - 6:00 PM<br>
+                    Sunday: Closed
+                </h3>
+
+                <h2>🌐 Connect With Us:</h2>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/Voyega" target="_blank" class="social-link facebook">
+                        <ion-icon name="logo-facebook"></ion-icon>
+                        Facebook
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <ion-icon name="logo-instagram"></ion-icon>
+                        Instagram
+                    </a>
+                    <a href="https://wa.me/94765651373" target="_blank" class="social-link whatsapp">
+                        <ion-icon name="logo-whatsapp"></ion-icon>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <img src="pic.png" alt="Shopping Feature" class="feature-img anim">
+    </div>
+    
+    <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>

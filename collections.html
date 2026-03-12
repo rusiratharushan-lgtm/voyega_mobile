@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Collections - Voyega.lk</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .collection-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .collection-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .collection-card h3 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .collection-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .item-count {
+            color: #076be6;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .social-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <nav>
+            <img src="IMG_5904.PNG" alt="Voyega Logo" class="logo">
+            <ul>
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="trending.html" class="nav-link">Trending</a></li>
+                <li><a href="collections.html" class="nav-link active">Collections</a></li>
+                <li><a href="privacy.html" class="nav-link">Privacy</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-button">
+                <a href="login.html" class="login-btn">Log in</a>
+                <a href="https://www.facebook.com/Voyega" target="_blank" class="join-btn">Join</a>
+            </div>
+        </nav>
+
+        <div class="content">
+            <h1 class="anim">Our<br>Collections</h1>
+            <p class="anim">Explore our curated collections just for you</p>
+            
+            <div class="collections-grid anim">
+                <div class="collection-card">
+                    <div class="collection-icon">👕</div>
+                    <h3>Men's Fashion</h3>
+                    <p>Latest trends in men's clothing and accessories</p>
+                    <div class="item-count">150+ items</div>
+                    <a href="#" class="btn">Browse Collection</a>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-icon">👗</div>
+                    <h3>Women's Fashion</h3>
+                    <p>Elegant dresses, accessories and more</p>
+                    <div class="item-count">200+ items</div>
+                    <a href="#" class="btn">Browse Collection</a>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-icon">📱</div>
+                    <h3>Electronics</h3>
+                    <p>Latest gadgets and electronic accessories</p>
+                    <div class="item-count">80+ items</div>
+                    <a href="#" class="btn">Browse Collection</a>
+                </div>
+                
+                <div class="collection-card">
+                    <div class="collection-icon">🏠</div>
+                    <h3>Home & Living</h3>
+                    <p>Beautiful items for your home</p>
+                    <div class="item-count">120+ items</div>
+                    <a href="#" class="btn">Browse Collection</a>
+                </div>
+            </div>
+
+            <div class="social-section anim">
+                <a href="https://www.facebook.com/Voyega" target="_blank" class="join-fb-btn">
+                    <ion-icon name="logo-facebook"></ion-icon>
+                    Follow us on Facebook for New Collections
+                </a>
+            </div>
+        </div>
+        
+        <img src="pic.png" alt="Shopping Feature" class="feature-img anim">
+    </div>
+    
+    <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
